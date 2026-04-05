@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бах і Гендель — 50 фактів</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Nunito:wght@400;600;700;800&display=swap');
+:root {
+  --bg:#13100a; --paper:#1c1710; --bach:#c8903a; --bach-dim:#7a5520;
+  --bach-bg:#1e1508; --handel:#4a7fa5; --handel-dim:#2a4f6a;
+  --handel-bg:#08111c; --gold:#e8c87a; --cream:#f0e8d0;
+  --muted:#7a6e5a; --border:#2e2618; --green:#4a8a5a;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); font-family:'Nunito',sans-serif; color:var(--cream); min-height:100vh; }
+body::before { content:''; position:fixed; inset:0;
+  background: radial-gradient(ellipse at 20% 20%,rgba(200,144,58,0.04) 0%,transparent 50%),
+              radial-gradient(ellipse at 80% 80%,rgba(74,127,165,0.04) 0%,transparent 50%);
+  pointer-events:none; z-index:0; }
+.app { position:relative; z-index:1; max-width:720px; margin:0 auto; padding:28px 16px 48px; }
+
+header { text-align:center; margin-bottom:24px; animation:dropIn 0.6s ease both; }
+.composers-row { display:flex; align-items:center; justify-content:center; gap:18px; margin-bottom:10px; }
+.comp-icon { font-size:2.8rem; animation:gentle 3s infinite ease-in-out; }
+.comp-icon:last-child { animation-delay:1.5s; }
+@keyframes gentle { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+.vs-badge { font-family:'Playfair Display',serif; font-size:0.75rem; letter-spacing:0.2em; color:var(--muted); border:1px solid var(--border); padding:4px 12px; border-radius:50px; }
+h1 { font-family:'Playfair Display',serif; font-size:clamp(1.5rem,4vw,2rem); font-weight:900; font-style:italic; color:var(--gold); text-shadow:0 2px 16px rgba(232,200,122,0.25); line-height:1.2; }
+.tagline { font-size:0.85rem; color:var(--muted); margin-top:5px; }
+
+.tabs { display:flex; gap:8px; justify-content:center; margin-bottom:18px; animation:dropIn 0.5s 0.1s ease both; flex-wrap:wrap; }
+.tab-btn { border-radius:50px; padding:8px 20px; font-family:'Nunito',sans-serif; font-size:0.85rem; font-weight:800; cursor:pointer; border:2px solid transparent; transition:all 0.2s; }
+.tab-btn[data-who="all"] { background:rgba(232,200,122,0.1); border-color:var(--bach-dim); color:var(--muted); }
+.tab-btn[data-who="all"].active { background:rgba(232,200,122,0.15); border-color:var(--gold); color:var(--gold); }
+.tab-btn[data-who="bach"] { background:var(--bach-bg); border-color:var(--bach-dim); color:var(--muted); }
+.tab-btn[data-who="bach"].active { border-color:var(--bach); background:rgba(200,144,58,0.15); color:var(--bach); }
+.tab-btn[data-who="handel"] { background:var(--handel-bg); border-color:var(--handel-dim); color:var(--muted); }
+.tab-btn[data-who="handel"].active { border-color:var(--handel); background:rgba(74,127,165,0.15); color:var(--handel); }
+
+.cats { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-bottom:18px; animation:dropIn 0.5s 0.15s ease both; }
+.cat-btn { background:var(--paper); border:1px solid var(--border); border-radius:50px; padding:5px 13px; font-size:0.75rem; font-weight:700; color:var(--muted); cursor:pointer; transition:all 0.2s; }
+.cat-btn:hover { color:var(--cream); }
+.cat-btn.active { border-color:var(--gold); color:var(--gold); background:rgba(232,200,122,0.08); }
+
+.progress-wrap { margin-bottom:12px; animation:dropIn 0.5s 0.18s ease both; }
+.progress-bar { height:3px; background:var(--border); border-radius:4px; overflow:hidden; margin-bottom:6px; }
+.progress-fill { height:100%; background:linear-gradient(90deg,var(--bach),var(--gold),var(--handel)); border-radius:4px; transition:width 0.5s ease; }
+.score-bar { text-align:center; font-size:0.82rem; color:var(--muted); }
+.score-val { color:var(--gold); font-weight:900; font-size:1rem; }
+
+.card-wrap { margin-bottom:16px; animation:dropIn 0.5s 0.22s ease both; }
+.fact-card { border-radius:16px; padding:26px 22px; border:1px solid var(--border); position:relative; overflow:hidden; min-height:200px; display:flex; flex-direction:column; justify-content:center; }
+.card-bach { background:var(--bach-bg); border-color:var(--bach-dim); }
+.card-handel { background:var(--handel-bg); border-color:var(--handel-dim); }
+.card-bach::before { content:''; position:absolute; top:-30px; right:-30px; width:100px; height:100px; border-radius:50%; background:var(--bach); opacity:0.06; }
+.card-handel::before { content:''; position:absolute; top:-30px; right:-30px; width:100px; height:100px; border-radius:50%; background:var(--handel); opacity:0.06; }
+.deco-note { position:absolute; bottom:14px; right:18px; font-size:2.2rem; opacity:0.05; pointer-events:none; }
+.who-badge { display:inline-flex; align-items:center; gap:6px; border-radius:50px; padding:4px 14px; font-size:0.72rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:10px; }
+.badge-bach { background:rgba(200,144,58,0.15); color:var(--bach); border:1px solid var(--bach-dim); }
+.badge-handel { background:rgba(74,127,165,0.15); color:var(--handel); border:1px solid var(--handel-dim); }
+.fact-tag { display:inline-block; font-size:0.68rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; margin-left:8px; }
+.fact-title { font-family:'Playfair Display',serif; font-size:1.25rem; font-weight:700; font-style:italic; margin-bottom:10px; line-height:1.3; }
+.card-bach .fact-title { color:var(--bach); }
+.card-handel .fact-title { color:var(--handel); }
+.fact-text { font-size:0.97rem; line-height:1.7; color:var(--cream); }
+.fact-counter { position:absolute; top:14px; right:16px; font-size:0.68rem; color:var(--muted); font-family:monospace; }
+.stats-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+.stat-chip { background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:8px; padding:5px 11px; font-size:0.74rem; color:var(--muted); }
+.stat-chip strong { display:block; font-size:0.9rem; font-weight:800; color:var(--cream); }
+
+.btn-row { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px; animation:dropIn 0.5s 0.28s ease both; }
+.btn-next { background:linear-gradient(135deg,var(--bach-dim),var(--handel-dim)); color:var(--gold); border:1px solid var(--gold); border-radius:50px; padding:13px 32px; font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; font-style:italic; cursor:pointer; transition:transform 0.15s,box-shadow 0.15s; box-shadow:0 4px 18px rgba(0,0,0,0.4); }
+.btn-next:hover { transform:translateY(-2px) scale(1.03); box-shadow:0 8px 24px rgba(232,200,122,0.2); }
+.btn-next:active { transform:scale(0.97); }
+.btn-quiz { background:transparent; color:var(--muted); border:1px solid var(--border); border-radius:50px; padding:11px 22px; font-family:'Nunito',sans-serif; font-size:0.9rem; font-weight:700; cursor:pointer; transition:all 0.2s; }
+.btn-quiz:hover { border-color:var(--gold); color:var(--gold); }
+
+.quiz-panel { background:var(--paper); border-radius:16px; padding:20px; border:1px solid var(--border); margin-top:16px; display:none; }
+.quiz-panel.open { display:block; animation:dropIn 0.4s ease both; }
+.quiz-q { font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; font-style:italic; color:var(--gold); margin-bottom:14px; text-align:center; line-height:1.4; }
+.quiz-options { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.opt-btn { background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; padding:11px 9px; font-family:'Nunito',sans-serif; font-size:0.86rem; font-weight:700; color:var(--cream); cursor:pointer; transition:all 0.2s; text-align:center; }
+.opt-btn:hover:not(:disabled) { border-color:var(--gold); background:rgba(232,200,122,0.07); }
+.opt-btn.correct { border-color:var(--green); background:rgba(74,138,90,0.15); color:#6dbb7a; }
+.opt-btn.wrong { border-color:#8b3a3a; background:rgba(139,58,58,0.15); color:#e07070; }
+.quiz-result { text-align:center; font-weight:800; margin-top:12px; padding:10px; border-radius:10px; display:none; font-size:0.98rem; }
+
+@keyframes dropIn { from{opacity:0;transform:translateY(-14px)} to{opacity:1;transform:translateY(0)} }
+.card-enter { animation:cardEnter 0.35s ease both; }
+@keyframes cardEnter { from{opacity:0;transform:translateY(18px) scale(0.97)} to{opacity:1;transform:translateY(0) scale(1)} }
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="composers-row">
+    <span class="comp-icon">🎹</span>
+    <span class="vs-badge">XVIII ст.</span>
+    <span class="comp-icon">🎭</span>
+  </div>
+  <h1>Бах &amp; Гендель</h1>
+  <div class="tagline">50 неймовірних фактів із життя двох геніїв бароко</div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" data-who="all">🌟 Обидва</button>
+  <button class="tab-btn" data-who="bach">🎹 Тільки Бах</button>
+  <button class="tab-btn" data-who="handel">🎭 Тільки Гендель</button>
+</div>
+
+<div class="cats">
+  <button class="cat-btn active" data-cat="all">Усі теми</button>
+  <button class="cat-btn" data-cat="life">Життя</button>
+  <button class="cat-btn" data-cat="music">Музика</button>
+  <button class="cat-btn" data-cat="character">Характер</button>
+  <button class="cat-btn" data-cat="curiosity">Курйози</button>
+  <button class="cat-btn" data-cat="legacy">Спадщина</button>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  <div class="score-bar">Прочитано: <span class="score-val" id="score">0</span> з 50 фактів</div>
+</div>
+
+<div class="card-wrap">
+  <div class="fact-card card-bach" id="factCard">
+    <div class="fact-counter" id="counter">1 / 50</div>
+    <div class="deco-note">♩</div>
+    <div>
+      <span class="who-badge badge-bach" id="whoBadge">🎹 БАХ</span>
+      <span class="fact-tag" id="catTag">ЖИТТЯ</span>
+    </div>
+    <div class="fact-title" id="factTitle">Завантажуємо...</div>
+    <div class="fact-text" id="factText">Натисни кнопку і дізнайся щось неймовірне!</div>
+    <div class="stats-row" id="statsRow"></div>
+  </div>
+</div>
+
+<div class="btn-row">
+  <button class="btn-next" id="btnNext">Наступний факт ✦</button>
+  <button class="btn-quiz" id="btnQuiz">Перевір себе 🎯</button>
+</div>
+
+<div class="quiz-panel" id="quizPanel">
+  <div class="quiz-q" id="quizQ"></div>
+  <div class="quiz-options" id="quizOpts"></div>
+  <div class="quiz-result" id="quizResult"></div>
+</div>
+</div>
+
+<script>
+var catLabels = {life:"ЖИТТЯ",music:"МУЗИКА",character:"ХАРАКТЕР",curiosity:"КУРЙОЗ",legacy:"СПАДЩИНА"};
+
+var facts = [
+{who:"bach",cat:"life",title:"Двадцятеро дітей",text:"Йоганн Себастьян Бах мав 20 дітей від двох шлюбів! Першою дружиною була Марія Барбара, другою — Анна Магдалена. З 20 дітей вижили 10. Четверо синів стали відомими композиторами.",stats:[{l:"Дітей",v:"20"},{l:"Дружин",v:"2"},{l:"Синів-композиторів",v:"4"}],quiz:{q:"Скільки дітей мав Йоганн Себастьян Бах?",c:"20",w:["5","7","13"]}},
+{who:"bach",cat:"life",title:"Рання сирота",text:"Бах осиротів у 10 років: мати померла, коли йому було 9, батько — через рік. Його взяв на виховання старший брат Йоганн Крістоф, органіст у Ордруфі. Саме там маленький Йоганн почав серйозно вчитися музиці.",stats:[{l:"Вік при смерті батька",v:"10 р."},{l:"Виховував",v:"брат Й. Крістоф"},{l:"Де вчився",v:"Ордруф"}],quiz:{q:"Хто виховував Баха після смерті батьків?",c:"Старший брат Йоганн Крістоф",w:["Дядько","Сусід-органіст","Церковна громада"]}},
+{who:"bach",cat:"life",title:"Пішки 400 км заради музики",text:"У 20 років Бах пішки пройшов понад 400 кілометрів з Арнштадта до Любека — лише щоб послухати органіста Дітріха Букстегуде! Він мав відлучитися на 4 тижні, але затримався на 4 місяці.",stats:[{l:"Відстань",v:"400+ км"},{l:"Дозволено",v:"4 тижні"},{l:"Залишився",v:"4 місяці"}],quiz:{q:"Скільки кілометрів Бах пройшов пішки до Любека?",c:"400+ кілометрів",w:["50 км","100 км","200 км"]}},
+{who:"bach",cat:"life",title:"Арешт за самовільство",text:"Бах був заарештований і посаджений під домашній арешт на місяць за те, що самовільно затримався в Любеку набагато довше дозволеного. Але покарання не зупинило його музичного розвитку.",stats:[{l:"Арешт",v:"4 тижні"},{l:"Причина",v:"самовільна відсутність"},{l:"Вік",v:"~20 р."}],quiz:{q:"За що Бах потрапив під домашній арешт?",c:"Самовільно затримався в Любеку",w:["За п'янство","За бійку","За несплату боргів"]}},
+{who:"bach",cat:"life",title:"Незнаний за життя",text:"За свого життя Бах був відомий насамперед як видатний органіст, а не як композитор. Його музику вважали застарілою ще при його житті! Справжнє відкриття Баха відбулося через 79 років після смерті — завдяки Мендельсону.",stats:[{l:"Відомий як",v:"органіст"},{l:"Відкриття",v:"через 79 р."},{l:"Відкрив",v:"Мендельсон"}],quiz:{q:"Ким Бах вважався за свого життя?",c:"Видатним органістом",w:["Великим композитором","Диригентом","Придворним музикантом"]}},
+{who:"bach",cat:"life",title:"Сліпота наприкінці життя",text:"В останні роки Бах майже осліп. Він двічі переніс операцію на очах у хірурга Джона Тейлора — того самого, хто оперував і Генделя! Обидва втратили зір від рук одного лікаря.",stats:[{l:"Операцій",v:"2"},{l:"Хірург",v:"Джон Тейлор"},{l:"Результат",v:"сліпота"}],quiz:{q:"Хто оперував очі і Баху, і Генделю?",c:"Лондонський хірург Джон Тейлор",w:["Різні хірурги","Придворний лікар","Монастирський лікар"]}},
+{who:"bach",cat:"life",title:"Найдовше в Лейпцигу",text:"За своє життя Бах служив у багатьох містах: Арнштадт, Мюльгаузен, Веймар, Кетен... Але найдовше — 27 років — він прослужив кантором у Томасшуле в Лейпцигу. Він часто сварився з місцевою владою.",stats:[{l:"Найдовше",v:"Лейпциг — 27 р."},{l:"Посада",v:"кантор"},{l:"Конфлікти",v:"з міською радою"}],quiz:{q:"Де Бах служив найдовше?",c:"У Лейпцигу — 27 років",w:["У Веймарі","У Кетені","У Дрездені"]}},
+{who:"bach",cat:"life",title:"Зникнення могили",text:"Бах помер у 1750 році і був похований у Лейпцигу. Але його могила швидко забулася! Через 150 років останки знайшли випадково при будівельних роботах. Тепер вони у церкві Святого Томи.",stats:[{l:"Рік смерті",v:"1750"},{l:"Могила знайдена",v:"через ~150 р."},{l:"Зараз",v:"церква Св. Томи"}],quiz:{q:"Де зараз знаходяться останки Баха?",c:"У церкві Святого Томи в Лейпцигу",w:["У Берлінському соборі","У Дрезденській церкві","У рідному Ейзенахі"]}},
+{who:"bach",cat:"music",title:"1128 творів — і це не все",text:"Каталог Баха (BWV) налічує 1128 творів! І це лише те, що збереглося. Вчені вважають, що значна частина його музики назавжди втрачена — спалена або загублена.",stats:[{l:"Творів у каталозі",v:"1128"},{l:"Каталог",v:"BWV"},{l:"Втрачено",v:"невідомо скільки"}],quiz:{q:"Скільки творів налічує каталог Баха?",c:"1128",w:["300","500","2000"]}},
+{who:"bach",cat:"music",title:"48 прелюдій і фуг",text:"Бах написав «Добре темперований клавір» — 48 прелюдій і фуг у всіх 24 тональностях, щоб довести переваги рівномірної темперації. Це змінило всю історію музики.",stats:[{l:"Прелюдій і фуг",v:"48"},{l:"Томів",v:"2"},{l:"Вплив",v:"уся музика після 1722"}],quiz:{q:"Скільки прелюдій і фуг у «Добре темперованому клавірі»?",c:"48",w:["12","24","96"]}},
+{who:"bach",cat:"music",title:"Кавова кантата з гумором",text:"Бах написав «Кавову кантату» BWV 211 — комічну мінії-оперу про батька, який намагається відучити доньку від кави! У XVIII ст. кава була модним і суперечливим напоєм.",stats:[{l:"Твір",v:"BWV 211"},{l:"Жанр",v:"комічна кантата"},{l:"Тема",v:"залежність від кави"}],quiz:{q:"Про що Бахова «Кавова кантата»?",c:"Про батька, який забороняє доньці пити каву",w:["Про кавових торгівців","Про подорож до Туреччини","Про монастирське правило"]}},
+{who:"bach",cat:"music",title:"Чакона для однієї скрипки",text:"Чакона з Партіти №2 для скрипки соло (BWV 1004) — одна з найскладніших п'єс для одного інструменту. Брамс казав: якби він написав її — від радості збожеволів би. Вона звучить як цілий оркестр.",stats:[{l:"Твір",v:"BWV 1004"},{l:"Тривалість",v:"~14 хв"},{l:"Інструмент",v:"скрипка соло"}],quiz:{q:"Що казав Брамс про Чакону Баха?",c:"Якби він написав її — збожеволів би від радості",w:["Що це надто складно","Що вона нудна","Що треба переписати для оркестру"]}},
+{who:"bach",cat:"music",title:"BACH у нотах",text:"BACH — це нотний шифр: B=сі-бемоль, A=ля, C=до, H=сі. Сам Бах вплітав цей мотив у свою музику. Після нього — Ліст, Шуман, Шостакович та інші.",stats:[{l:"B",v:"сі-бемоль"},{l:"A",v:"ля"},{l:"C+H",v:"до + сі"}],quiz:{q:"Яку ноту позначає літера B у шифрі BACH?",c:"Сі-бемоль",w:["Сі","Ля-бемоль","Фа"]}},
+{who:"bach",cat:"music",title:"Меса сі мінор — справа всього життя",text:"Велику месу сі мінор Бах писав все своє творче життя і завершив лише за рік до смерті. Вона ніколи не виконувалась повністю за його життя. Сьогодні це вершина хорової музики.",stats:[{l:"Тривалість",v:"~2 год"},{l:"Завершена",v:"за 1 р. до смерті"},{l:"Статус",v:"вершина бароко"}],quiz:{q:"Коли Бах завершив Месу сі мінор?",c:"За рік до смерті",w:["У 30 років","У молодості","У Веймарі"]}},
+{who:"bach",cat:"music",title:"Органна імпровізація як диво",text:"Сучасники писали, що органні імпровізації Баха були настільки неймовірні, що слухачі завмирали. Він міг на ходу розвинути будь-яку задану тему у повноцінну фугу. Деякі казали — це від диявола.",stats:[{l:"Стиль",v:"поліфонія"},{l:"Улюблений інструмент",v:"орган"},{l:"Особливість",v:"миттєва імпровізація"}],quiz:{q:"Чим Бах вражав сучасників найбільше?",c:"Органними імпровізаціями",w:["Диригуванням","Співом","Грою на лютні"]}},
+{who:"bach",cat:"character",title:"Дуель зі шпагою",text:"Молодий Бах виклав шпагу на вулиці проти фаготиста Геєрсбаха, який образив його! Баха затримали і він ледь не потрапив під суд. Він нікому не дозволяв ображати себе або свою музику.",stats:[{l:"Вік",v:"~22 р."},{l:"Конфлікт",v:"з фаготистом"},{l:"Результат",v:"ледь не суд"}],quiz:{q:"З ким молодий Бах вийшов на сутичку зі шпагою?",c:"З фаготистом Геєрсбахом",w:["З поміщиком","З конкурентом-органістом","З церковним старостою"]}},
+{who:"bach",cat:"character",title:"Вчитель від душі",text:"Бах вчив музики безкоштовно талановитих, але бідних учнів. У Томасшуле в Лейпцигу він виховав сотні музикантів. Деякі жили у нього вдома.",stats:[{l:"Учнів",v:"сотні"},{l:"Де вчив",v:"Томасшуле, Лейпциг"},{l:"Деякі",v:"жили в його домі"}],quiz:{q:"Як Бах ставився до бідних, але талановитих учнів?",c:"Вчив безкоштовно і деяких брав у свій дім",w:["Відмовляв їм","Брав гроші наперед","Відправляв до інших вчителів"]}},
+{who:"bach",cat:"character",title:"«Незговірливий» з владою",text:"Бах постійно сварився з лейпцизькою міською радою через гроші, штат і якість хористів. Рада вважала його «незговірливим» і намагалася знайти іншого кантора — марно.",stats:[{l:"Місто",v:"Лейпциг"},{l:"Конфлікт",v:"з міською радою"},{l:"Характер",v:"«незговірливий»"}],quiz:{q:"Як міська рада Лейпцига характеризувала Баха?",c:"«Незговірливим»",w:["«Блискучим»","«Скромним»","«Слухняним»"]}},
+{who:"bach",cat:"character",title:"Частково платили вином",text:"У рахунках Баха збереглися записи про регулярні закупівлі вина і пива. Він вважав, що добре застілля — частина гарного життя. Вино він отримував і як частину платні.",stats:[{l:"Платня",v:"частково вином"},{l:"Ставлення",v:"природна норма"},{l:"Традиція",v:"XVIII ст."}],quiz:{q:"Яку незвичну частину платні отримував Бах?",c:"Вино",w:["Тканину","Зерно","Золото"]}},
+{who:"bach",cat:"curiosity",title:"Ноти при місячному світлі",text:"Брат не дозволяв маленькому Йоганну дивитися дорогоцінні рукописи. Тоді хлопчик місяцями вночі при місячному світлі переписував ноти! Коли брат виявив це — відібрав копію.",stats:[{l:"Вік",v:"~10-14 р."},{l:"Метод",v:"переписував вночі"},{l:"Результат",v:"копію відібрали"}],quiz:{q:"Як маленький Бах діставав заборонені ноти?",c:"Переписував їх вночі при місячному світлі",w:["Крав зі шафи","Просив у сусідів","Купував копії"]}},
+{who:"bach",cat:"curiosity",title:"Ніколи не зустрілися",text:"Найбільший парадокс епохи: Бах і Гендель народилися в одному році (1685), в одній країні, на відстані лише 130 км — і НІКОЛИ не зустрілися. Бах тричі намагався приїхати до Генделя — але щоразу той від'їжджав.",stats:[{l:"Відстань між містами",v:"130 км"},{l:"Рік народження",v:"обидва 1685"},{l:"Зустрічей",v:"0"}],quiz:{q:"Скільки разів Бах і Гендель зустрілися особисто?",c:"Жодного разу",w:["Один раз у Лейпцигу","Двічі у Лондоні","Тричі у Дрездені"]}},
+{who:"bach",cat:"legacy",title:"Мендельсон воскресив Баха",text:"У 1829 році 20-річний Фелікс Мендельсон диригував «Страстями за Матвієм» Баха — вперше після 100-річного забуття. Зал був переповнений. З того дня почалося «баховське відродження».",stats:[{l:"Рік",v:"1829"},{l:"Диригент",v:"Мендельсон, 20 р."},{l:"Твір",v:"Страсті за Матвієм"}],quiz:{q:"Хто у 1829 р. заново відкрив Баха для світу?",c:"Фелікс Мендельсон",w:["Роберт Шуман","Бетховен","Ференц Ліст"]}},
+{who:"bach",cat:"legacy",title:"Платівка у космосі",text:"На борту зондів Вояджер-1 і Вояджер-2 є золота платівка з музикою Землі. Серед записів — Бах: Прелюдія і Фуга до мажор та Гавот з Партіти №3. Бах зараз у міжзоряному просторі.",stats:[{l:"Зонд",v:"Вояджер-1 і 2"},{l:"Рік запуску",v:"1977"},{l:"Де зараз",v:"між зірками"}],quiz:{q:"Де зараз летить музика Баха?",c:"На зонді Вояджер у міжзоряному просторі",w:["На Місяці","На Марсі","На МКС"]}},
+{who:"bach",cat:"legacy",title:"Кратер на Меркурії",text:"На планеті Меркурій є кратер, названий на честь Баха! Також є астероїд 1814 Bach. Хіміки назвали на його честь речовину бахенолід. Бах присутній скрізь — навіть у хімії.",stats:[{l:"Кратер",v:"на Меркурії"},{l:"Астероїд",v:"1814 Bach"},{l:"Хімія",v:"бахенолід"}],quiz:{q:"Де є кратер, названий на честь Баха?",c:"На Меркурії",w:["На Місяці","На Марсі","На Венері"]}},
+{who:"bach",cat:"legacy",title:"Основа музичної освіти",text:"«Добре темперований клавір» і Сюїти Баха досі є обов'язковим репертуаром у кожній консерваторії світу. Бах — єдиний композитор, чию музику вивчають усі музиканти без винятку.",stats:[{l:"Вивчають",v:"усі музиканти"},{l:"Обов'язкові твори",v:"ХТК, Сюїти"},{l:"Статус",v:"основа освіти"}],quiz:{q:"Яка особливість Баха серед усіх композиторів?",c:"Його музику вивчають усі музиканти без винятку",w:["Написав найбільше опер","Перший використав фортепіано","Винайшов оперу"]}},
+{who:"handel",cat:"life",title:"Батько проти музики",text:"Батько Генделя, цирульник-хірург, категорично забороняв синові займатися музикою. Маленький Георг таємно вчився на горищі, куди протягнув клавікорд. Батько дізнався лише коли герцог почув гру хлопчика.",stats:[{l:"Батько",v:"цирульник-хірург"},{l:"Інструмент на горищі",v:"клавікорд"},{l:"Навчання",v:"таємне"}],quiz:{q:"Де маленький Гендель таємно вчився музиці?",c:"На горищі, куди протягнув клавікорд",w:["У сусіда","У підвалі церкви","У шкільному підвалі"]}},
+{who:"handel",cat:"life",title:"Дуель у Гамбурзі",text:"У 1704 році 19-річний Гендель мало не загинув у дуелі з композитором Маттезоном! Суперечка виникла через те, хто буде диригувати оперою. Ґудзик на куртці Генделя відбив шпагу і врятував йому життя.",stats:[{l:"Вік",v:"19 р."},{l:"Місто",v:"Гамбург"},{l:"Врятував",v:"ґудзик на куртці"}],quiz:{q:"Що врятувало Генделя під час дуелі?",c:"Ґудзик на куртці відбив шпагу",w:["Щит","Втеча","Поліція"]}},
+{who:"handel",cat:"life",title:"Англієць з Галле",text:"Гендель народився в Галле (Німеччина), жив в Італії та Ганновері, але більшу частину життя провів у Лондоні і прийняв британське підданство. Він писав своє ім'я George Frideric Handel.",stats:[{l:"Народився",v:"Галле, Німеччина"},{l:"Жив",v:"Лондон (40+ р.)"},{l:"Підданство",v:"британське"}],quiz:{q:"Де Гендель прожив більшу частину свого життя?",c:"У Лондоні",w:["У Відні","У Парижі","У Гамбурзі"]}},
+{who:"handel",cat:"life",title:"Три інсульти і воля",text:"У 1737 році у Генделя стався перший інсульт. Права рука не діяла — лікарі не вірили в одужання. Але через кілька місяців він повернувся до клавесина і знову творив. Потім було ще два інсульти.",stats:[{l:"Інсультів",v:"3"},{l:"Вік першого",v:"52 р."},{l:"Реакція",v:"повернувся до музики"}],quiz:{q:"Скільки інсультів пережив Гендель?",c:"3",w:["1","2","5"]}},
+{who:"handel",cat:"life",title:"Сліпий диригент",text:"В останні роки Гендель осліп — після тих самих невдалих операцій, що і Бах. Але він продовжував виступати: грав на органі концерти і диригував «Месією» напам'ять. Остання поява — за 8 днів до смерті.",stats:[{l:"Операції",v:"невдалі"},{l:"Диригував",v:"напам'ять, сліпим"},{l:"Остання поява",v:"за 8 днів до смерті"}],quiz:{q:"Що робив сліпий Гендель на публіці?",c:"Грав на органі і диригував напам'ять",w:["Тільки слухав","Читав лекції","Давав інтерв'ю"]}},
+{who:"handel",cat:"life",title:"Вестмінстерське абатство",text:"Гендель сам вибрав похоронну музику для свого поховання і попросив поховати його у Вестмінстерському абатстві — привілей королів і героїв. 3000 людей прийшли на похорон.",stats:[{l:"Місце",v:"Вестмінстерське абатство"},{l:"Людей на похороні",v:"3000"},{l:"Музику",v:"обрав сам"}],quiz:{q:"Де похований Гендель?",c:"У Вестмінстерському абатстві",w:["У Гамбурзькому соборі","У Берлінській церкві","У Ганновері"]}},
+{who:"handel",cat:"life",title:"Щедрий меценат",text:"Гендель заробив значний статок, але більшу частину роздав на благодійність. Він регулярно давав концерти на користь притулку для сиріт Foundling Hospital і пожертвував туди оригінал партитури «Месії».",stats:[{l:"Благодійність",v:"Foundling Hospital"},{l:"Подарував",v:"партитуру «Месії»"},{l:"Концертів",v:"десятки"}],quiz:{q:"Що Гендель пожертвував Foundling Hospital?",c:"Оригінал партитури «Месії»",w:["Клавесин","Грошову суму","Бібліотеку нот"]}},
+{who:"handel",cat:"music",title:"«Месія» за 24 дні",text:"«Месія» — один з найвідоміших хорових творів усіх часів. Гендель написав його за 24 дні у 1741 році! Сам він казав, що під час роботи бачив небеса відкритими.",stats:[{l:"Написаний за",v:"24 дні"},{l:"Рік",v:"1741"},{l:"Статус",v:"один з найвідоміших творів"}],quiz:{q:"За скільки днів Гендель написав «Месію»?",c:"За 24 дні",w:["За 1 рік","За 3 місяці","За 6 місяців"]}},
+{who:"handel",cat:"music",title:"Король встав — і всі встали",text:"На прем'єрі «Месії» під час «Алілуя» король Георг II раптово встав. Увесь зал теж підвівся. Відтоді слухачі стоять під час «Алілуя». Традиція триває вже понад 280 років.",stats:[{l:"Подія",v:"прем'єра «Месії»"},{l:"Традиція",v:"280+ років"},{l:"Причина",v:"встав Георг II"}],quiz:{q:"Чому на «Алілуя» прийнято вставати?",c:"Під час прем'єри встав король Георг II і всі зробили те саме",w:["Так написано в нотах","Гендель сам вставав","Традиція з церкви"]}},
+{who:"handel",cat:"music",title:"Водна музика на Темзі",text:"У 1717 р. король Георг I попросив Генделя дати концерт на воді. Гендель написав «Водну музику» — оркестр грав на баржах, пливучи Темзою. Королю так сподобалось, що він тричі попросив повторити.",stats:[{l:"Рік",v:"1717"},{l:"Місце",v:"річка Темза"},{l:"Повторів",v:"3 рази"}],quiz:{q:"Скільки разів король попросив повторити «Водну музику»?",c:"Тричі",w:["Один раз","П'ять разів","Жодного"]}},
+{who:"handel",cat:"music",title:"Музика феєрверків і пожежа",text:"У 1749 р. Гендель написав «Музику феєрверків» для свята. На репетиції в Грін-парку зібралося 12 000 людей і виникла тиснява! А на справжньому святі загорівся святковий павільйон.",stats:[{l:"Рік",v:"1749"},{l:"На репетиції",v:"12 000 людей"},{l:"Подія",v:"загорівся павільйон"}],quiz:{q:"Що трапилось на святі з «Музикою феєрверків»?",c:"Загорівся святковий павільйон",w:["Пішов дощ","Оркестр зупинився","Король пішов"]}},
+{who:"handel",cat:"music",title:"52 опери",text:"Гендель написав 52 опери — переважно італійською мовою. Він особисто займався постановками: вибирав співаків, ставив сцени, іноді сам грав клавесин під час вистав.",stats:[{l:"Опер",v:"52"},{l:"Мова",v:"переважно італійська"},{l:"Роль",v:"композитор + постановник"}],quiz:{q:"Скільки опер написав Гендель?",c:"52",w:["5","20","100"]}},
+{who:"handel",cat:"music",title:"Ораторії як порятунок",text:"Коли лондонська публіка відвернулася від його опер, Гендель перейшов до ораторій англійською. Це врятувало його кар'єру. «Месія», «Ізраїль у Єгипті», «Самсон» — всі після творчої кризи.",stats:[{l:"Перехід",v:"від опери до ораторії"},{l:"Мова",v:"англійська"},{l:"Відомі ораторії",v:"«Месія», «Самсон»"}],quiz:{q:"Чому Гендель перейшов від опер до ораторій?",c:"Лондонська публіка відвернулася від його опер",w:["Опери заборонили","Він полюбив хор","Театри закрились"]}},
+{who:"handel",cat:"music",title:"Органний концерт — новий жанр",text:"Гендель винайшов жанр органного концерту — він виконував їх між частинами ораторій як антракт. Публіка приходила стільки ж заради нього-соліста, скільки й заради ораторій.",stats:[{l:"Органних концертів",v:"16+"},{l:"Функція",v:"антракт між ораторіями"},{l:"Жанр",v:"ним винайдений"}],quiz:{q:"Коли Гендель виконував органні концерти?",c:"Між частинами ораторій, як антракт",w:["На початку вистави","Після закінчення","Тільки в церкві"]}},
+{who:"handel",cat:"character",title:"Легендарний апетит",text:"Гендель був відомий надзвичайним апетитом! Сучасники жартували, що він замовляє їжу на трьох і з'їдає все. Він міг прийти до ресторану, замовити вечерю на компанію і з'їсти її один.",stats:[{l:"Статура",v:"масивна"},{l:"Апетит",v:"легендарний"},{l:"Жарти",v:"численні"}],quiz:{q:"Чим ще, крім музики, був відомий Гендель?",c:"Легендарним апетитом",w:["Великою бібліотекою","Колекцією картин","Швидкою їздою верхи"]}},
+{who:"handel",cat:"character",title:"Непереможний у суперечці",text:"Гендель мав вибуховий темперамент і ламану англійську — але у суперечках перемагав завжди. Він кричав, погрожував, заспокоювався — і все одно робив по-своєму. Співаки і директори театрів його боялися.",stats:[{l:"Темперамент",v:"вибуховий"},{l:"Мова",v:"ламана англійська"},{l:"У суперечці",v:"завжди перемагав"}],quiz:{q:"Як Гендель поводився в конфліктах?",c:"Кричав і погрожував, але завжди перемагав",w:["Був дуже стриманий","Іде до суду","Мовчав і обижався"]}},
+{who:"handel",cat:"character",title:"Погрожував викинути у вікно",text:"Сопрано Куццоні відмовлялась виконувати арію. Гендель схопив її і підніс до відкритого вікна, крикнувши: «Мадам, я знаю, що ви диявол, але я вам покажу!» Вона заспівала.",stats:[{l:"Жертва",v:"сопрано Куццоні"},{l:"Місце",v:"біля вікна"},{l:"Результат",v:"заспівала"}],quiz:{q:"Що Гендель зробив зі співачкою Куццоні?",c:"Підніс до вікна і погрожував викинути",w:["Звільнив її","Публічно розкритикував","Замінив іншою"]}},
+{who:"handel",cat:"character",title:"Колекціонер живопису",text:"Гендель зібрав велику колекцію картин — понад 70 полотен! Він дружив із художниками, у тому числі з Уїльямом Хогартом. Після смерті колекція здивувала всіх.",stats:[{l:"Картин",v:"70+"},{l:"Друг",v:"художник Хогарт"},{l:"Хобі",v:"мистецтво"}],quiz:{q:"Яке хобі Генделя здивувало всіх після смерті?",c:"Велика колекція картин — понад 70 полотен",w:["Бібліотека книг","Зброя","Рідкісні монети"]}},
+{who:"handel",cat:"curiosity",title:"Банкрутство і відродження",text:"У 1737 р. Гендель збанкрутів — і водночас переніс інсульт. Але через кілька років він повністю відродився і написав «Месію». Його стійкість стала легендою.",stats:[{l:"Рік банкрутства",v:"1737"},{l:"Одночасно",v:"інсульт"},{l:"Відродження",v:"+4 р. — «Месія»"}],quiz:{q:"Що трапилось з Генделем у 1737 році?",c:"Банкрутство і перший інсульт одночасно",w:["Він одружився","Поїхав до Риму","Написав «Месію»"]}},
+{who:"handel",cat:"curiosity",title:"«Опера жебраків» проти Генделя",text:"У 1728 р. Джон Гей написав «Оперу жебраків» — пародію на пишні опери Генделя. Вона стала хітом і серйозно підірвала популярність Генделя в Лондоні.",stats:[{l:"Рік",v:"1728"},{l:"Автор",v:"Джон Гей"},{l:"Ефект",v:"підірвала оперний бізнес"}],quiz:{q:"Що підірвало оперний бізнес Генделя в Лондоні?",c:"«Опера жебраків» Джона Гея",w:["Заборона короля","Пожежа в театрі","Революція"]}},
+{who:"handel",cat:"curiosity",title:"Ніколи не одружився",text:"Гендель прожив усе своє доросле життя самотнім і ніколи не одружився. Він ніколи не пояснював чому. Своїм спадкоємцем він призначив слугу.",stats:[{l:"Шлюб",v:"жодного"},{l:"Спадкоємець",v:"слуга"},{l:"Пояснення",v:"не давав"}],quiz:{q:"Кому Гендель залишив свій спадок?",c:"Своєму слузі",w:["Церкві","Державі","Братові"]}},
+{who:"handel",cat:"curiosity",title:"Статуя за життя",text:"Ще за свого життя Гендель побачив свою власну статую! У 1738 р. скульптор Рубільяк встановив його статую у Воксхолл-гарденс. Зазвичай статуї ставлять після смерті — це був небачений прецедент.",stats:[{l:"Рік",v:"1738"},{l:"Скульптор",v:"Рубільяк"},{l:"Місце",v:"Воксхолл-гарденс"}],quiz:{q:"Що незвичного у статуї Генделя 1738 р.?",c:"Її встановили ще за його життя",w:["Вона рухалась","Вона з золота","Показувала його молодим"]}},
+{who:"handel",cat:"legacy",title:"«Месія» 280 років поспіль",text:"«Месія» виконується безперервно з 1742 року — це понад 280 років! Жодна інша велика оркестрово-хорова п'єса не виконується з такою регулярністю. Тільки на Різдво і Пасху — тисячі виконань.",stats:[{l:"Безперервно",v:"280+ р."},{l:"Прем'єра",v:"1742, Дублін"},{l:"Частота",v:"тисячі на рік"}],quiz:{q:"Де відбулася прем'єра «Месії»?",c:"У Дубліні, 1742 р.",w:["У Лондоні","У Відні","У Парижі"]}},
+{who:"handel",cat:"legacy",title:"Вплив на Гайдна і Бетховена",text:"Гайдн почув «Месію» у Лондоні і написав власну ораторію «Творіння». Бетховен казав, що Гендель — «найвидатніший, найвеличніший композитор, що коли-небудь жив».",stats:[{l:"Вплинув на",v:"Гайдна — «Творіння»"},{l:"Бетховен",v:"«найвидатніший»"},{l:"Спадщина",v:"ораторія як жанр"}],quiz:{q:"Що сказав Бетховен про Генделя?",c:"«Найвидатніший і найвеличніший композитор»",w:["«Надто простий»","«Добрий, але застарілий»","«Кращий за Баха»"]}}
+];
+
+var currentWho="all", currentCat="all", seenFacts=[], score=0, currentFact=null, quizOpen=false;
+
+function getPool(){
+  return facts.filter(function(f){
+    return (currentWho==="all"||f.who===currentWho)&&(currentCat==="all"||f.cat===currentCat);
+  });
+}
+
+function getNextFact(){
+  var pool=getPool();
+  if(!pool.length) return null;
+  var ids=pool.map(function(f){return facts.indexOf(f);});
+  var unseen=ids.filter(function(i){return seenFacts.indexOf(i)===-1;});
+  if(!unseen.length){ seenFacts=seenFacts.filter(function(i){return ids.indexOf(i)===-1;}); return getNextFact(); }
+  var idx=unseen[Math.floor(Math.random()*unseen.length)];
+  seenFacts.push(idx);
+  return facts[idx];
+}
+
+function renderFact(fact){
+  if(!fact) return;
+  currentFact=fact;
+  var card=document.getElementById('factCard');
+  card.className='fact-card card-enter card-'+fact.who;
+  void card.offsetWidth;
+  var badge=document.getElementById('whoBadge');
+  badge.className='who-badge badge-'+fact.who;
+  badge.textContent=fact.who==='bach'?'🎹 БАХ':'🎭 ГЕНДЕЛЬ';
+  document.getElementById('catTag').textContent=catLabels[fact.cat]||fact.cat.toUpperCase();
+  document.getElementById('factTitle').textContent=fact.title;
+  document.getElementById('factText').textContent=fact.text;
+  var sr=document.getElementById('statsRow');
+  sr.innerHTML=(fact.stats||[]).filter(function(s){return s&&s.l;}).map(function(s){
+    return '<div class="stat-chip"><strong>'+s.v+'</strong>'+s.l+'</div>';
+  }).join('');
+  var pool=getPool();
+  var ids=pool.map(function(f){return facts.indexOf(f);});
+  var seenIn=seenFacts.filter(function(i){return ids.indexOf(i)!==-1;}).length;
+  document.getElementById('counter').textContent=seenIn+' / '+pool.length;
+  score++;
+  document.getElementById('score').textContent=score;
+  document.getElementById('progressFill').style.width=Math.min(seenFacts.length/facts.length*100,100)+'%';
+  closeQuiz();
+}
+
+function closeQuiz(){
+  quizOpen=false;
+  document.getElementById('quizPanel').classList.remove('open');
+}
+
+function showQuiz(){
+  if(!currentFact||!currentFact.quiz) return;
+  quizOpen=!quizOpen;
+  var panel=document.getElementById('quizPanel');
+  if(!quizOpen){panel.classList.remove('open');return;}
+  var q=currentFact.quiz;
+  var opts=[q.c].concat(q.w).sort(function(){return Math.random()-0.5;});
+  document.getElementById('quizQ').textContent='❓ '+q.q;
+  document.getElementById('quizResult').style.display='none';
+  document.getElementById('quizOpts').innerHTML=opts.map(function(o){
+    return '<button class="opt-btn" onclick="checkAns(this,'+JSON.stringify(o)+','+JSON.stringify(q.c)+')">'+o+'</button>';
+  }).join('');
+  panel.classList.add('open');
+}
+
+function checkAns(btn,chosen,correct){
+  var btns=document.querySelectorAll('.opt-btn');
+  btns.forEach(function(b){b.disabled=true;});
+  var r=document.getElementById('quizResult');
+  if(chosen===correct){
+    btn.classList.add('correct');
+    r.style.cssText='display:block;background:rgba(74,138,90,0.15);color:#6dbb7a;border-radius:10px;padding:10px;margin-top:12px;text-align:center;font-weight:800;';
+    r.textContent='🎵 Чудово! Правильно!';
+  } else {
+    btn.classList.add('wrong');
+    btns.forEach(function(b){if(b.textContent.trim()===correct)b.classList.add('correct');});
+    r.style.cssText='display:block;background:rgba(139,58,58,0.15);color:#e07070;border-radius:10px;padding:10px;margin-top:12px;text-align:center;font-weight:800;';
+    r.textContent='🎼 Не зовсім! Правильно: '+correct;
+  }
+}
+
+document.querySelectorAll('.tab-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    currentWho=btn.dataset.who;
+    renderFact(getNextFact());
+  });
+});
+document.querySelectorAll('.cat-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.cat-btn').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    currentCat=btn.dataset.cat;
+    renderFact(getNextFact());
+  });
+});
+document.getElementById('btnNext').addEventListener('click',function(){renderFact(getNextFact());});
+document.getElementById('btnQuiz').addEventListener('click',showQuiz);
+renderFact(getNextFact());
+</script>
+</body>
+</html>
